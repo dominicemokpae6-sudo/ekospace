@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Eko Space — learn, practise, pass</title>
+  <meta name="theme-color" content="#070718">
+  <meta name="description" content="Eko Space: classes, JAMB and WAEC practice, story book reader and an AI reading buddy.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="eko.css">
+  <link rel="stylesheet" href="glass.css">
+  <script type="importmap">
+  {"imports":{
+    "three":"https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"
+  }}
+  </script>
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="topbar">
+    <a href="#/" class="logo">eko<b>Space</b><i>✦</i></a>
+    <nav class="nav">
+      <a href="#/" data-nav="home">Home</a>
+      <a href="#/classes" data-nav="classes">Classes</a>
+      <a href="#/track/science" data-nav="track">Subjects</a>
+      <a href="#/exam" data-nav="exam">JAMB / WAEC</a>
+      <a href="#/book" data-nav="book">Story Book</a>
+      <a href="#/dream" data-nav="dream">Dream School</a>
+      <a href="#/tutor" data-nav="tutor">AI Tutor</a>
+      <a href="#/progress" data-nav="progress">My Progress</a>
+      <a href="#/lab" data-nav="lab">3D Lab</a>
+    </nav>
+    <div class="stats">
+      <a href="#/news" class="chip bell" data-nav="news" title="Eko Space News">🔔<b data-badge hidden>0</b></a>
+      <span class="chip xp" title="Daily streak">🔥 <b id="streak">0</b></span>
+      <span class="chip xp" title="Experience points">⚡ <b id="xp">0</b> XP</span>
+      <button class="chip btn-vibe" id="vibeBtn" title="Change vibe">🎨</button>
+      <button class="chip user" id="userBtn" title="Account"></button>
+    </div>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <nav class="tabbar">
+    <a href="#/" data-nav="home"><span>🏠</span>Home</a>
+    <a href="#/classes" data-nav="classes"><span>🏫</span>Classes</a>
+    <a href="#/exam" data-nav="exam"><span>🎯</span>Exams</a>
+    <a href="#/news" data-nav="news"><span>📰</span>News<b data-badge hidden>0</b></a>
+    <a href="#/book" data-nav="book"><span>📖</span>Book</a>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+  <div class="pop" id="pop"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <button id="calcBtn" class="calc-fab" title="Calculator">🧮</button>
+  <div id="cp" class="hide"><div id="cd"></div><div id="ck"></div><small>Trig works in degrees.</small></div>
+
+  <div id="login">
+    <div class="lcard">
+      <div class="lmark">eko<b>Space</b></div>
+      <h2>Welcome 👋</h2>
+      <p>What should we call you?</p>
+      <input id="lName" placeholder="Type your name" maxlength="30" autocomplete="off">
+      <button class="btn primary" id="lGo">Continue →</button>
+      <button class="btn ghost small" id="lSkip">Skip for now</button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="news.js"></script>
+  <script src="models-found.js"></script>
+  <script type="module" src="app.js"></script>
+  <script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))</script>
+</body>
+</html>
